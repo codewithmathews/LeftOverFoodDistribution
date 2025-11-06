@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeftOverFoodDistribution — Contribute Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-root">
+    <section class="login-card" role="region" aria-labelledby="dist-title">
+      <div class="brand" aria-hidden="true">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 21c-1.1 0-2-.9-2-2V9.83c0-.53.21-1.04.59-1.41l4.83-4.83a2 2 0 0 1 2.83 0l4.83 4.83c.38.37.59.88.59 1.41V19c0 1.1-.9 2-2 2H7zM12 7a4 4 0 0 0-4 4h2a2 2 0 1 1 2 2 1 1 0 0 0-1 1v2h2v-1.17A3.001 3.001 0 0 0 12 7z"/>
+          </svg>
+        </div>
+        <div class="brand-name">LeftOverFoodDistribution</div>
+      </div>
+
+      <header class="row" style="margin-bottom:10px;">
+        <h1 id="dist-title" class="headline" style="margin:0;">Contribute Food, Help Community</h1>
+        <div style="display: flex; gap: 10px;">
+          <a class="link" href="./home.html">Home</a>
+          <a class="link" href="#" id="logout-link">Sign out</a>
+        </div>
+      </header>
+      <p class="muted">Contribute your surplus food to help those in need—making a real difference in your community.</p>
+
+      <form id="dist-form" class="form" novalidate>
+        <div class="field">
+          <label for="contributorName" class="label">Your Name</label>
+          <input id="contributorName" name="contributorName" class="input" type="text" autocomplete="name" required placeholder="John Doe" />
+          <div id="contributorName-error" class="error-text" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="contactNumber" class="label">Contact Number</label>
+          <input id="contactNumber" name="contactNumber" class="input" type="tel" autocomplete="tel" required placeholder="+1 (555) 123-4567" />
+          <div id="contactNumber-error" class="error-text" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="mealName" class="label">Meal Name</label>
+          <input id="mealName" name="mealName" class="input" type="text" required placeholder="e.g., Chicken Biryani, Vegetable Curry, Pasta" />
+          <div id="mealName-error" class="error-text" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="mealCategory" class="label">Meal Category</label>
+          <select id="mealCategory" name="mealCategory" class="input" required>
+            <option value="">Select meal category</option>
+            <option value="Main Course">Main Course</option>
+            <option value="Starter">Starter</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Beverages">Beverages</option>
+            <option value="Salad">Salad</option>
+            <option value="Soup">Soup</option>
+            <option value="Rice & Grains">Rice & Grains</option>
+            <option value="Bread & Bakery">Bread & Bakery</option>
+            <option value="Dairy Products">Dairy Products</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Protein">Protein</option>
+            <option value="Other">Other</option>
+          </select>
+          <div id="mealCategory-error" class="error-text" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="quantity" class="label">Quantity (persons can eat)</label>
+          <input id="quantity" name="quantity" class="input" type="number" min="1" step="1" placeholder="e.g., 25" required />
+          <div id="quantity-error" class="error-text" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="preparedAt" class="label">Prepared time</label>
+          <input id="preparedAt" name="preparedAt" class="input" type="datetime-local" required />
+          <div id="preparedAt-error" class="error-text" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="location" class="label">Where is it?</label>
+          <input id="location" name="location" class="input" type="text" placeholder="Kitchen, address, landmark" required />
+          <div id="location-error" class="error-text" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="notes" class="label">Notes (optional)</label>
+          <input id="notes" name="notes" class="input" type="text" placeholder="Allergen info, packaging, pickup window" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="save-btn" class="btn">Contribute Food</button>
+        </div>
+      </form>
+
+      <div class="divider">your contributions</div>
+
+      <section id="entries" class="cards" aria-live="polite"></section>
+    </section>
+  </main>
+
+  <!-- Load as ES module -->
+  <script type="module" src="./distribution.js"></script>
+</body>
+</html>

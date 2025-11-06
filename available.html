@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeftOverFoodDistribution — Available Items</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .available-items-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+    .item-card { background: rgba(58, 42, 33, 0.8); border: 1px solid rgba(212, 163, 23, 0.25); border-radius: 12px; padding: 20px; transition: all 0.3s ease; position: relative; }
+    .item-card:hover { transform: translateY(-2px); border-color: var(--fc-primary); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+    .item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .item-title { font-size: 18px; font-weight: 600; color: var(--fc-text); margin: 0; }
+    .item-quantity { background: var(--fc-primary); color: #2b1105; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .item-details { margin: 12px 0; }
+    .detail-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .detail-label { color: var(--fc-muted); font-weight: 500; }
+    .detail-value { color: var(--fc-text); }
+    .item-time { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 8px; padding: 8px 12px; margin: 12px 0; font-size: 13px; }
+    .time-label { color: var(--fc-success); font-weight: 600; margin-bottom: 4px; }
+    .time-value { color: var(--fc-text); }
+    .item-notes { background: rgba(0,0,0,0.2); border-radius: 6px; padding: 8px; margin-top: 12px; font-size: 13px; color: var(--fc-muted); font-style: italic; }
+    .claim-button { width: 100%; background: var(--fc-success); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; margin-top: 12px; }
+    .claim-button:hover { background: #16a34a; transform: translateY(-1px); }
+    .claim-button:disabled { background: var(--fc-danger); cursor: not-allowed; transform: none; }
+    .no-items { text-align: center; padding: 60px 20px; color: var(--fc-muted); }
+    .no-items-icon { font-size: 48px; margin-bottom: 16px; }
+    .filter-section { background: rgba(58, 42, 33, 0.8); border: 1px solid rgba(212, 163, 23, 0.25); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .filter-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .filter-btn { background: transparent; border: 1px solid rgba(212, 163, 23, 0.25); color: var(--fc-text); padding: 6px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; transition: all 0.2s ease; }
+    .filter-btn:hover, .filter-btn.active { background: var(--fc-primary); color: #2b1105; border-color: var(--fc-primary); }
+    .stats-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .stat-card { background: rgba(58, 42, 33, 0.8); border: 1px solid rgba(212, 163, 23, 0.25); border-radius: 12px; padding: 16px; text-align: center; }
+    .stat-number { font-size: 24px; font-weight: 700; color: var(--fc-primary); margin-bottom: 4px; }
+    .stat-label { font-size: 14px; color: var(--fc-muted); }
+
+    .inline-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .inline-btn { background: transparent; border: 1px solid rgba(212, 163, 23, 0.25); color: var(--fc-text); padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; transition: all 0.2s ease; }
+    .inline-btn.accept { border-color: rgba(34,197,94,0.45); color: #86efac; }
+    .inline-btn.accept:hover { background: rgba(34,197,94,0.15); }
+    .inline-btn.reject { border-color: rgba(239,68,68,0.45); color: #fecaca; }
+    .inline-btn.reject:hover { background: rgba(239,68,68,0.15); }
+
+    #claim-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); z-index:1000; align-items:center; justify-content:center; padding:20px; }
+    #claim-modal .modal-content { width:100%; max-width:420px; background:rgba(58,42,33,0.95); border:1px solid rgba(212,163,23,0.25); border-radius:12px; padding:16px; }
+    #claim-modal h3 { margin:0 0 10px; color: var(--fc-primary); }
+    #claim-modal label { display:block; margin:10px 0 6px; color: var(--fc-muted); font-size:14px; }
+    #claim-modal input { width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(212,163,23,0.25); background:rgba(0,0,0,0.25); color:#fff; }
+    #claim-modal .actions { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; }
+  </style>
+</head>
+<body>
+  <noscript>You need to enable JavaScript to use this site.</noscript>
+
+  <main class="app-root">
+    <section class="login-card" role="region" aria-labelledby="available-title">
+      <div class="brand" aria-hidden="true">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 21c-1.1 0-2-.9-2-2V9.83c0-.53.21-1.04.59-1.41l4.83-4.83a2 2 0 0 1 2.83 0l4.83 4.83c.38.37.59.88.59 1.41V19c0 1.1-.9 2-2 2H7zM12 7a4 4 0 0 0-4 4h2a2 2 0 1 1 2 2 1 1 0 0 0-1 1v2h2v-1.17A3.001 3.001 0 0 0 12 7z"/>
+          </svg>
+        </div>
+        <div class="brand-name">LeftOverFoodDistribution</div>
+      </div>
+
+      <header class="row" style="margin-bottom:10px;">
+        <h1 id="available-title" class="headline" style="margin:0;">Available Food Items</h1>
+        <div style="display: flex; gap: 10px;">
+          <a class="link" href="./home.html">Home</a>
+          <a class="link" href="#" id="logout-link">Sign out</a>
+        </div>
+      </header>
+      <p class="muted">Browse food items contributed by generous donors in your community.</p>
+
+      <div class="stats-section">
+        <div class="stat-card">
+          <div class="stat-number" id="total-items-count">0</div>
+          <div class="stat-label">Total Items</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="available-items-count">0</div>
+          <div class="stat-label">Available Now</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="claimed-items-count">0</div>
+          <div class="stat-label">Recently Claimed</div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3 style="margin: 0 0 12px 0; color: var(--fc-primary);">Filter by Meal Category</h3>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All Items</button>
+          <button class="filter-btn" data-filter="Main Course">Main Course</button>
+          <button class="filter-btn" data-filter="Starter">Starter</button>
+          <button class="filter-btn" data-filter="Snacks">Snacks</button>
+          <button class="filter-btn" data-filter="Fruits">Fruits</button>
+          <button class="filter-btn" data-filter="Dessert">Dessert</button>
+          <button class="filter-btn" data-filter="Beverages">Beverages</button>
+          <button class="filter-btn" data-filter="Salad">Salad</button>
+          <button class="filter-btn" data-filter="Soup">Soup</button>
+          <button class="filter-btn" data-filter="Rice & Grains">Rice & Grains</button>
+          <button class="filter-btn" data-filter="Bread & Bakery">Bread & Bakery</button>
+          <button class="filter-btn" data-filter="Dairy Products">Dairy Products</button>
+          <button class="filter-btn" data-filter="Vegetables">Vegetables</button>
+          <button class="filter-btn" data-filter="Protein">Protein</button>
+          <button class="filter-btn" data-filter="Other">Other</button>
+        </div>
+      </div>
+
+      <div class="available-items-container">
+        <div class="items-grid" id="items-grid"></div>
+        <div class="no-items" id="no-items" style="display: none;">
+          <div class="no-items-icon">🍽️</div>
+          <h3>No items available at the moment</h3>
+          <p>Check back later or consider contributing some food items yourself!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Claim modal -->
+  <div id="claim-modal">
+    <div class="modal-content">
+      <h3>Request to Claim</h3>
+      <label for="claimer-name">Your Name</label>
+      <input id="claimer-name" type="text" placeholder="Enter your full name">
+      <label for="claimer-phone">Your WhatsApp Number</label>
+      <input id="claimer-phone" type="text" placeholder="e.g., 90XXXXXXXX">
+      <div class="actions">
+        <button id="send-claim-btn" class="btn btn--success">Send Request</button>
+        <button id="cancel-claim-btn" class="btn btn--ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load as ES module -->
+  <script type="module" src="./available.js"></script>
+</body>
+</html>

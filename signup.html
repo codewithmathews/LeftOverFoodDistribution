@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeftOverFoodDistribution — Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <noscript>
+    You need to enable JavaScript to use this site.
+  </noscript>
+
+  <main class="app-root">
+    <section class="login-card" role="region" aria-labelledby="signup-title">
+      <div class="brand" aria-hidden="true">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 21c-1.1 0-2-.9-2-2V9.83c0-.53.21-1.04.59-1.41l4.83-4.83a2 2 0 0 1 2.83 0l4.83 4.83c.38.37.59.88.59 1.41V19c0 1.1-.9 2-2 2H7zM12 7a4 4 0 0 0-4 4h2a2 2 0 1 1 2 2 1 1 0 0 0-1 1v2h2v-1.17A3.001 3.001 0 0 0 12 7z"/>
+          </svg>
+        </div>
+        <div class="brand-name">LeftOverFoodDistribution</div>
+      </div>
+
+      <h1 id="signup-title" class="headline">Create your account</h1>
+      <p class="muted">Join our mission to reduce hunger by sharing surplus food where it's needed most.</p>
+
+      <form id="signup-form" class="form" novalidate>
+        <div class="field">
+          <label for="name" class="label">Full name</label>
+          <input id="name" name="name" class="input" type="text" required placeholder="Jane Doe" />
+          <div id="name-error" class="error-text" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <label for="phone" class="label">Phone</label>
+          <input id="phone" name="phone" class="input" type="tel" required placeholder="e.g., 90XXXXXXXX" />
+          <div id="phone-error" class="error-text" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <label for="email" class="label">Email</label>
+          <input id="email" name="email" class="input" type="email" required placeholder="you@example.com" />
+          <div id="email-error" class="error-text" role="alert"></div>
+        </div>
+
+        <div class="field field--with-toggle">
+          <label for="password" class="label">Password</label>
+          <input id="password" name="password" class="input" type="password" autocomplete="new-password" required placeholder="••••••••" minlength="6" />
+          <button type="button" class="pw-toggle" aria-label="Show password" data-toggle="password" data-target="password">👁️</button>
+          <div id="password-error" class="error-text" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field field--with-toggle">
+          <label for="confirm" class="label">Confirm password</label>
+          <input id="confirm" name="confirm" class="input" type="password" autocomplete="new-password" required placeholder="••••••••" minlength="6" />
+          <button type="button" class="pw-toggle" aria-label="Show password" data-toggle="password" data-target="confirm">👁️</button>
+          <div id="confirm-error" class="error-text" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="row">
+          <label class="checkbox">
+            <input id="terms" name="terms" type="checkbox" />
+            I agree to the <a class="link" href="#">Terms</a>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn" class="btn">Create account</button>
+        </div>
+
+        <div class="divider">or sign up with</div>
+        <div class="oauth">
+          <button type="button" class="oauth-btn"><span>🔐</span> Google</button>
+          <button type="button" class="oauth-btn"><span>💻</span> GitHub</button>
+        </div>
+
+        <p class="footer-note">Already have an account? <a class="link" href="./index.html">Sign in</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./signup.js"></script>
+</body>
+</html>

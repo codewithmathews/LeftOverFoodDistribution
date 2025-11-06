@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>LeftOverFoodDistribution — Help End Hunger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --fc-bg: #1a120b; /* Warm brown background */
+            --fc-surface: #3c2a21; /* Dark brown surface */
+            --fc-card: #2c1e15; /* Medium brown card */
+            --fc-primary: #e6b325; /* Golden yellow */
+            --fc-primary-600: #d4a017; /* Darker golden yellow */
+            --fc-muted: #d5cea3; /* Light beige */
+            --fc-text: #f8fafc; /* Light text */
+            --fc-danger: #ef4444; /* red-500 */
+            --fc-success: #22c55e; /* green-500 */
+            --fc-focus: 0 0 0 4px rgba(230, 179, 37, 0.35);
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(230, 179, 37, 0.15), transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(239, 68, 68, 0.1), transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(34, 197, 94, 0.1), transparent 40%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a120b"/><path d="M20,20 Q40,10 60,20 T100,20 M20,40 Q40,30 60,40 T100,40 M20,60 Q40,50 60,60 T100,60 M20,80 Q40,70 60,80 T100,80" stroke="%233c2a21" stroke-width="1" fill="none"/></svg>'),
+                var(--fc-bg);
+            color: var(--fc-text);
+        }
+
+        .app-root {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        /* Site chrome for home */
+        .site-header { 
+            border-bottom: 1px solid rgba(212, 163, 23, 0.25); 
+            background: rgba(58, 42, 33, 0.8); 
+            backdrop-filter: blur(6px); 
+            position: sticky; 
+            top: 0; 
+            z-index: 10; 
+        }
+        .site-header__inner { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 12px 16px; 
+        }
+        .brand--inline { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 10px; 
+            text-decoration: none; 
+            color: var(--fc-text); 
+        }
+        .site-nav__link { 
+            margin-left: 14px; 
+            color: var(--fc-muted); 
+            text-decoration: none; 
+            transition: color 0.2s ease;
+        }
+        .site-nav__link:hover { 
+            color: var(--fc-primary); 
+        }
+
+        .hero { 
+            display: grid; 
+            place-items: center; 
+            padding: 48px 16px; 
+            background: radial-gradient(800px 600px at 20% 10%, rgba(230, 179, 37, 0.15), transparent 60%), var(--fc-bg); 
+        }
+        .hero__content { 
+            max-width: 900px; 
+            text-align: center; 
+        }
+        .hero__title { 
+            font-size: 36px; 
+            margin: 0 0 10px; 
+            background: linear-gradient(135deg, var(--fc-primary) 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero__subtitle { 
+            color: var(--fc-muted); 
+            margin: 0 0 16px; 
+            font-size: 18px;
+        }
+        .hero__actions { 
+            display: flex; 
+            gap: 12px; 
+            justify-content: center; 
+            flex-wrap: wrap;
+        }
+        .btn { 
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: 1px solid rgba(230, 179, 37, 0.4);
+            background: linear-gradient(180deg, var(--fc-primary), var(--fc-primary-600));
+            color: #2b1105;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+        .btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(230, 179, 37, 0.3);
+        }
+        .btn--ghost { 
+            background: transparent; 
+            border: 1px solid rgba(212, 163, 23, 0.25); 
+            color: var(--fc-text); 
+        }
+        .btn--ghost:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--fc-primary);
+            transform: translateY(-1px);
+        }
+
+        .catalog { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 20px 16px 40px; 
+        }
+        .catalog__header { 
+            margin-bottom: 24px; 
+            text-align: center;
+        }
+        .catalog__grid { 
+            display: grid; 
+            grid-template-columns: repeat(1, minmax(0, 1fr)); 
+            gap: 20px; 
+        }
+        @media (min-width: 640px) { 
+            .catalog__grid { 
+                grid-template-columns: repeat(2, minmax(0, 1fr)); 
+            } 
+        }
+        @media (min-width: 900px) { 
+            .catalog__grid { 
+                grid-template-columns: repeat(3, minmax(0, 1fr)); 
+            } 
+        }
+
+        .item-card { 
+            border: 1px solid rgba(212, 163, 23, 0.25); 
+            border-radius: 16px; 
+            background: rgba(58, 42, 33, 0.8); 
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .item-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--fc-primary);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+        .item-card__media { 
+            border-radius: 0;
+            height: 160px;
+            background: #3c2a21;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        .item-card__media::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, rgba(58, 42, 33, 0.8));
+        }
+        .item-card__content {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .item-card__title { 
+            margin: 0 0 8px 0; 
+            font-size: 18px; 
+            font-weight: 600;
+        }
+        .item-card__desc { 
+            margin: 0 0 16px 0; 
+            color: var(--fc-muted); 
+            font-size: 14px;
+            line-height: 1.5;
+            flex: 1;
+        }
+        .item-card__cta { 
+            margin-top: auto;
+        }
+        .item-card__badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--fc-success);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 163, 23, 0.25);
+            background: rgba(58, 42, 33, 0.8);
+            color: var(--fc-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--fc-primary);
+            color: #2b1105;
+        }
+
+        .quantity-display {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .site-footer { 
+            border-top: 1px solid rgba(212, 163, 23, 0.25); 
+            margin-top: 40px; 
+        }
+        .site-footer__inner { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 24px 16px; 
+            text-align: center;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 12px 0;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--fc-primary), var(--fc-success));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Basket counter */
+        .basket-counter {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--fc-primary), var(--fc-primary-600));
+            color: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(230, 179, 37, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            animation: bounceIn 0.5s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(20px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .basket-counter:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(230, 179, 37, 0.4);
+        }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 16px;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            border-radius: 8px;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+            max-width: 300px;
+            word-wrap: break-word;
+            line-height: 1.4;
+            font-size: 14px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Category Filters */
+        .category-filters {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .category-filters .btn {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 163, 23, 0.25);
+            background: transparent;
+            color: var(--fc-text);
+        }
+
+        .category-filters .btn:hover {
+            background: var(--fc-primary);
+            color: white;
+            transform: translateY(-2px);
+            border-color: var(--fc-primary);
+        }
+
+        .category-filters .btn.active {
+            background: var(--fc-primary);
+            color: white;
+            border-color: var(--fc-primary);
+        }
+
+        /* Quantity indicator */
+        .quantity-indicator {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .catalog__grid {
+                grid-template-columns: repeat(1, 1fr);
+                gap: 16px;
+            }
+            
+            .category-filters {
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-bottom: 10px;
+            }
+            
+            .category-filters .btn {
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+            
+            .basket-counter {
+                top: 70px;
+                right: 10px;
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+            
+            .toast {
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                max-width: none;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .catalog__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Cart Modal Styles */
+        .cart-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .cart-modal {
+            background: var(--fc-card);
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(212, 163, 23, 0.25);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .cart-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(212, 163, 23, 0.25);
+        }
+
+        .cart-modal-header h3 {
+            margin: 0;
+            color: var(--fc-primary);
+            font-size: 20px;
+        }
+
+        .cart-modal-close {
+            background: none;
+            border: none;
+            color: var(--fc-muted);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .cart-modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--fc-text);
+        }
+
+        .cart-items {
+            padding: 20px;
+            border-bottom: 1px solid rgba(212, 163, 23, 0.25);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .cart-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--fc-text);
+        }
+
+        .cart-item-quantity {
+            background: var(--fc-primary);
+            color: #2b1105;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .contribution-form {
+            padding: 20px;
+        }
+
+        .contribution-form h4 {
+            margin: 0 0 16px 0;
+            color: var(--fc-primary);
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--fc-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid rgba(212, 163, 23, 0.25);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--fc-text);
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--fc-primary);
+            box-shadow: 0 0 0 3px rgba(230, 179, 37, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .cart-modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 163, 23, 0.25);
+        }
+
+        .cart-modal-actions .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-modal {
+                margin: 10px;
+                max-height: 95vh;
+            }
+            
+            .cart-modal-actions {
+                flex-direction: column;
+            }
+            
+            .cart-modal-actions .btn {
+                width: 100%;
+            }
+        }
+
+        /* Contributions Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--fc-card);
+            border-radius: 16px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 80vh;
+            overflow: hidden;
+            border: 1px solid rgba(212, 163, 23, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(212, 163, 23, 0.25);
+            background: rgba(58, 42, 33, 0.8);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: var(--fc-primary);
+            font-size: 24px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--fc-text);
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-body {
+            padding: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .contribution-item {
+            background: rgba(58, 42, 33, 0.8);
+            border: 1px solid rgba(212, 163, 23, 0.25);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .contribution-item:hover {
+            border-color: var(--fc-primary);
+            transform: translateY(-2px);
+        }
+
+        .contribution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .contribution-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--fc-primary);
+            margin: 0;
+        }
+
+        .contribution-time {
+            color: var(--fc-muted);
+            font-size: 14px;
+        }
+
+        .contribution-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: var(--fc-muted);
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            color: var(--fc-text);
+            font-weight: 500;
+        }
+
+        .contribution-items {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(212, 163, 23, 0.1);
+        }
+
+        .items-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .item-tag {
+            background: var(--fc-primary);
+            color: #2b1105;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .no-contributions {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--fc-muted);
+        }
+
+        .no-contributions h3 {
+            margin: 0 0 12px 0;
+            color: var(--fc-text);
+        }
+
+        @media (max-width: 768px) {
+            .modal {
+                padding: 10px;
+            }
+            
+            .modal-content {
+                max-height: 90vh;
+            }
+            
+            .modal-header {
+                padding: 16px;
+            }
+            
+            .modal-header h2 {
+                font-size: 20px;
+            }
+            
+            .modal-body {
+                padding: 16px;
+            }
+            
+            .contribution-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand brand--inline" href="#" aria-label="LeftOverFoodDistribution home">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M7 21c-1.1 0-2-.9-2-2V9.83c0-.53.21-1.04.59-1.41l4.83-4.83a2 2 0 0 1 2.83 0l4.83 4.83c.38.37.59.88.59 1.41V19c0 1.1-.9 2-2 2H7z"/>
+                    </svg>
+                </div>
+                <span class="brand-name">LeftOverFoodDistribution</span>
+            </a>
+            <nav class="site-nav">
+                <a href="./index.html" class="site-nav__link">Login</a>
+                <a href="./signup.html" class="site-nav__link">Sign up</a>
+                <a href="./distribution.html" class="site-nav__link">Contribute</a>
+                <a href="./available.html" class="site-nav__link">Available</a>
+                <a class="site-nav__link" href="./history.html">History</a>
+                <a href="#" class="site-nav__link" id="logout-link" style="display: none;">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero__content">
+                <h1 class="hero__title">Turn Surplus into Support</h1>
+                <p class="hero__subtitle">Instead of donating money, choose essential food items to help families eat today. Every contribution makes a difference.</p>
+                <div class="hero__actions">
+                    <a class="btn" href="#catalog">Browse Food Items</a>
+                    <a class="btn btn--ghost" href="./distribution.html">Contribute Food</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog" class="catalog">
+            <header class="catalog__header">
+                <h2 class="headline" style="margin:0;">Choose Food Items to Contribute</h2>
+                <p class="muted" style="margin: 6px 0 0;">Select staples and essentials. We'll connect them to local needs in real-time.</p>
+                <div class="progress-bar" aria-hidden="true">
+                    <div class="progress-fill" id="contribution-progress" style="width: 0%"></div>
+                </div>
+                <p class="muted" id="progress-text">0 items contributed today</p>
+                
+                <div class="category-filters" role="toolbar" aria-label="Categories">
+                    <button class="btn active">All Items</button>
+                    <button class="btn">Grains & Staples</button>
+                    <button class="btn">Protein Sources</button>
+                    <button class="btn">Vegetables</button>
+                    <button class="btn">Fruits</button>
+                    <button class="btn">Dairy & Eggs</button>
+                    <button class="btn">Cooking Essentials</button>
+                </div>
+            </header>
+
+            <div class="catalog__grid" id="food-items-container" aria-live="polite" aria-busy="false">
+                <!-- Food items will be dynamically inserted here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <p>© 2023 LeftOverFoodDistribution. Together, we can end hunger.</p>
+        </div>
+    </footer>
+
+    <!-- Contributions Modal (unchanged) -->
+    <div id="contributions-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Available Contributions</h2>
+                <button class="modal-close" onclick="closeContributions()">&times;</button>
+            </div>
+            <div class="modal-body" id="contributions-list">
+                <!-- Contributions will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Basket Counter (hidden until items exist) -->
+    <button id="basket-counter" class="basket-counter" aria-label="Open cart" style="display:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.4 5.2 16.4H17M17 13V16.4M9 19C9 19.6 8.6 20 8 20C7.4 20 7 19.6 7 19C7 18.4 7.4 18 8 18C8.6 18 9 18.4 9 19ZM17 19C17 19.6 16.6 20 16 20C15.4 20 15 19.6 15 19C15 18.4 15.4 18 16 18C16.6 18 17 18.4 17 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="basket-count">0</span> items
+    </button>
+
+    <!-- Toast container -->
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+        /* ---------- Data (same as original) ---------- */
+        const foodItems = [
+            { id: "rice", name: "Premium Basmati Rice", description: "High-quality long grain rice that provides essential carbohydrates for energy.", quantity: "1 kg", category: "Grains & Staples", badge: "Most Needed", badgeVariant: "success", imageUrl: "https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=600&auto=format&fit=crop" },
+            { id: "flour", name: "Whole Wheat Flour", description: "Nutritious whole wheat flour for making chapatis and bread. Rich in fiber.", quantity: "1 kg", category: "Grains & Staples", imageUrl: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?q=80&w=600&auto=format&fit=crop" },
+            { id: "beans", name: "Protein Beans", description: "Nutrient-rich beans packed with protein and fiber. Perfect for balanced meals.", quantity: "500 g", category: "Protein Sources", badge: "High Protein", badgeVariant: "success", imageUrl: "https://thvnext.bing.com/th/id/OIP.RaBjSKkj9fw1QeZVYNA65wHaEO?w=238&h=180&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3" },
+            { id: "lentils", name: "Mixed Lentils", description: "Assorted lentils including masoor, moong, and chana dal. Quick to cook.", quantity: "500 g", category: "Protein Sources", imageUrl: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=600&auto=format&fit=crop" },
+            { id: "chicken", name: "Fresh Chicken", description: "Fresh, high-quality chicken packed with protein. Perfect for family meals.", quantity: "500 g", category: "Protein Sources", badge: "Fresh Protein", badgeVariant: "success", imageUrl: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?q=80&w=600&auto=format&fit=crop" },
+            { id: "vegetables", name: "Fresh Vegetables", description: "Seasonal mixed vegetables including carrots, potatoes, and tomatoes.", quantity: "1 kg", category: "Vegetables", badge: "Fresh", badgeVariant: "success", imageUrl: "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=600&auto=format&fit=crop" },
+            { id: "potatoes", name: "Fresh Potatoes", description: "Versatile potatoes that can be used in countless dishes. Long shelf life.", quantity: "1 kg", category: "Vegetables", imageUrl: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?q=80&w=600&auto=format&fit=crop" },
+            { id: "fruits", name: "Mixed Fruits", description: "Assorted fresh fruits including apples, oranges, and bananas.", quantity: "1 kg", category: "Fruits", badge: "For Children", badgeVariant: "success", imageUrl: "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?q=80&w=600&auto=format&fit=crop" },
+            { id: "bananas", name: "Fresh Bananas", description: "Energy-rich bananas packed with potassium. Easy to distribute.", quantity: "6 pieces", category: "Fruits", imageUrl: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?q=80&w=600&auto=format&fit=crop" },
+            { id: "milk", name: "UHT Milk", description: "Shelf-stable milk rich in calcium and vitamin D. Essential for growth.", quantity: "1 liter", category: "Dairy & Eggs", badge: "For Children", badgeVariant: "success", imageUrl: "https://images.unsplash.com/photo-1563636619-e9143da7973b?q=80&w=600&auto=format&fit=crop" },
+            { id: "eggs", name: "Fresh Eggs", description: "Protein-packed eggs perfect for breakfast and cooking.", quantity: "6 pieces", category: "Dairy & Eggs", imageUrl: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?q=80&w=600&auto=format&fit=crop" },
+            { id: "bread", name: "Whole Wheat Bread", description: "Nutritious whole wheat bread for breakfast and lunches.", quantity: "1 loaf", category: "Grains & Staples", badge: "Daily Staple", badgeVariant: "default", imageUrl: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=600&auto=format&fit=crop" },
+            { id: "oil", name: "Cooking Oil", description: "High-quality vegetable oil for cooking. Essential for meals.", quantity: "500 ml", category: "Cooking Essentials", imageUrl: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=600&auto=format&fit=crop" },
+            { id: "spices", name: "Essential Spices", description: "Mix of essential spices including salt, turmeric, and chili powder.", quantity: "100 g", category: "Cooking Essentials", imageUrl: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=600&auto=format&fit=crop" },
+        ];
+
+        /* ---------- Storage keys ---------- */
+        const BASKET_KEY = 'fc_food_basket_v1';
+        const CONTRIBUTIONS_KEY = 'fc_contributions_v1';
+
+        /* ---------- Helper: localStorage basket ---------- */
+        function readBasket() {
+            try {
+                return JSON.parse(localStorage.getItem(BASKET_KEY) || '[]');
+            } catch (e) {
+                console.warn('Basket parse error', e);
+                return [];
+            }
+        }
+
+        function saveBasket(b) {
+            localStorage.setItem(BASKET_KEY, JSON.stringify(b));
+        }
+
+        /* ---------- Initialize sample contributions (unchanged behaviour) ---------- */
+        function initializeSampleContributions() {
+            const existingContributions = JSON.parse(localStorage.getItem(CONTRIBUTIONS_KEY) || '[]');
+            if (existingContributions.length === 0) {
+                const sampleContributions = [
+                    {
+                        id: Date.now() - 86400000, // 1 day ago
+                        contributorName: "Sarah Johnson",
+                        mobile: "+1 (555) 123-4567",
+                        address: "123 Oak Street, Springfield, IL 62701",
+                        pickupTime: "morning",
+                        notes: "Fresh vegetables from our garden",
+                        items: [
+                            { name: "Fresh Vegetables", qty: "2" },
+                            { name: "Fresh Potatoes", qty: "1" }
+                        ],
+                        submittedAt: new Date(Date.now() - 86400000).toISOString(),
+                        status: "available"
+                    },
+                    {
+                        id: Date.now() - 172800000, // 2 days ago
+                        contributorName: "Mike Chen",
+                        mobile: "+1 (555) 987-6543",
+                        address: "456 Pine Avenue, Springfield, IL 62702",
+                        pickupTime: "afternoon",
+                        notes: "Leftover from restaurant - still fresh",
+                        items: [
+                            { name: "Fresh Chicken", qty: "1" },
+                            { name: "Mixed Fruits", qty: "1" },
+                            { name: "Whole Wheat Bread", qty: "2" }
+                        ],
+                        submittedAt: new Date(Date.now() - 172800000).toISOString(),
+                        status: "available"
+                    },
+                    {
+                        id: Date.now() - 259200000, // 3 days ago
+                        contributorName: "Emily Rodriguez",
+                        mobile: "+1 (555) 456-7890",
+                        address: "789 Maple Drive, Springfield, IL 62703",
+                        pickupTime: "evening",
+                        notes: "Canned goods from pantry cleanup",
+                        items: [
+                            { name: "Protein Beans", qty: "3" },
+                            { name: "Mixed Lentils", qty: "2" },
+                            { name: "Cooking Oil", qty: "1" }
+                        ],
+                        submittedAt: new Date(Date.now() - 259200000).toISOString(),
+                        status: "available"
+                    }
+                ];
+                localStorage.setItem(CONTRIBUTIONS_KEY, JSON.stringify(sampleContributions));
+            }
+        }
+
+        /* ---------- UI helpers ---------- */
+        function showToast(message, timeout = 3000) {
+            const container = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.textContent = message;
+            container.appendChild(t);
+            setTimeout(() => t.remove(), timeout);
+        }
+
+        /* ---------- Basket counter UI ---------- */
+        function refreshBasketCounter() {
+            const basket = readBasket();
+            const totalQty = basket.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+            const counter = document.getElementById('basket-counter');
+            const countEl = document.getElementById('basket-count');
+
+            if (totalQty > 0) {
+                countEl.textContent = totalQty;
+                counter.style.display = 'flex';
+            } else {
+                counter.style.display = 'none';
+            }
+        }
+
+        document.getElementById('basket-counter').addEventListener('click', () => {
+            // open cart page
+            window.location.href = './cart.html';
+        });
+
+        /* ---------- Render food items ---------- */
+        function renderFoodItems() {
+            const container = document.getElementById('food-items-container');
+            container.innerHTML = '';
+
+            foodItems.forEach(item => {
+                const itemCard = document.createElement('article');
+                itemCard.className = 'item-card';
+                itemCard.setAttribute('data-item', item.id);
+
+                const badgeHtml = item.badge ? `<div class="item-card__badge">${item.badge}</div>` : '';
+                const quantityIndicator = `<div class="quantity-indicator">${item.quantity}</div>`;
+
+                itemCard.innerHTML = `
+                    <div class="item-card__media" style="background-image: url('${item.imageUrl}')"></div>
+                    ${badgeHtml}
+                    ${quantityIndicator}
+                    <div class="item-card__content">
+                        <h3 class="item-card__title">${item.name}</h3>
+                        <p class="item-card__desc">${item.description}</p>
+                        <div class="quantity-selector" aria-label="Quantity selector for ${item.name}">
+                            <button class="quantity-btn decrease" type="button" aria-label="Decrease quantity" data-item="${item.id}">-</button>
+                            <span class="quantity-display" data-item="${item.id}">1</span>
+                            <button class="quantity-btn increase" type="button" aria-label="Increase quantity" data-item="${item.id}">+</button>
+                        </div>
+                        <div class="item-card__cta">
+                            <button class="btn item-add" data-id="${item.id}" data-name="${encodeHTML(item.name)}" data-unit="${encodeHTML(item.quantity)}">Contribute Now</button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(itemCard);
+            });
+        }
+
+        /* safe helper for attributes */
+        function encodeHTML(s) {
+            return String(s).replace(/"/g, '&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        }
+
+        /* ---------- Quantity button wiring ---------- */
+        function setupQuantityButtons() {
+            document.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const isInc = btn.classList.contains('increase');
+                    const id = btn.getAttribute('data-item');
+                    const disp = document.querySelector(`.quantity-display[data-item="${id}"]`);
+                    let q = parseInt(disp.textContent) || 1;
+                    if (isInc) q++;
+                    else if (!isInc && q > 1) q--;
+                    disp.textContent = q;
+                });
+            });
+        }
+
+        /* ---------- Basket operations (Option A: numeric qty only) ---------- */
+        function addToBasket(itemId, itemName, unit, qtyNumber) {
+            if (!itemId || qtyNumber <= 0) return;
+
+            const basket = readBasket();
+            const found = basket.find(i => i.id === itemId);
+
+            if (found) {
+                found.qty = Number(found.qty) + Number(qtyNumber);
+            } else {
+                basket.push({ id: itemId, name: itemName, unit: unit, qty: Number(qtyNumber) });
+            }
+
+            saveBasket(basket);
+            refreshBasketCounter();
+            updateProgressFromBasket();
+        }
+
+        function clearBasket() {
+            saveBasket([]);
+            refreshBasketCounter();
+            updateProgressFromBasket();
+        }
+
+        /* ---------- Progress (driven from basket totals) ---------- */
+        function updateProgressFromBasket() {
+            const basket = readBasket();
+            const total = basket.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+            const percentage = Math.min(total * 5, 100);
+            const progressFill = document.getElementById('contribution-progress');
+            const progressText = document.getElementById('progress-text');
+
+            progressFill.style.width = `${percentage}%`;
+            progressText.textContent = `${total} items contributed today`;
+        }
+
+        /* ---------- Setup Contribution Buttons ---------- */
+        function setupContributionButtons() {
+            document.querySelectorAll('.item-add').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const id = this.dataset.id;
+                    const name = this.dataset.name;
+                    const unit = this.dataset.unit;
+                    const disp = document.querySelector(`.quantity-display[data-item="${id}"]`);
+                    const qty = parseInt(disp ? disp.textContent : '1') || 1;
+
+                    // Add to basket (numeric qty only, Option A)
+                    addToBasket(id, name, unit, qty);
+
+                    // Visual feedback
+                    showToast(`Thank you! You contributed ${qty} × ${name}`);
+                    // small pulse animation
+                    const counter = document.getElementById('basket-counter');
+                    counter.style.transform = 'scale(1.12)';
+                    setTimeout(() => counter.style.transform = '', 220);
+
+                    // reset local quantity display to 1
+                    if (disp) disp.textContent = '1';
+                });
+            });
+        }
+
+        /* ---------- Contributions modal (keeps original logic) ---------- */
+        function showContributions() {
+            const modal = document.getElementById('contributions-modal');
+            const contributionsList = document.getElementById('contributions-list');
+            const contributions = JSON.parse(localStorage.getItem(CONTRIBUTIONS_KEY) || '[]');
+
+            if (!contributions || contributions.length === 0) {
+                contributionsList.innerHTML = `
+                    <div class="no-contributions">
+                        <h3>No contributions yet</h3>
+                        <p>Be the first to contribute food items to help families in need!</p>
+                    </div>
+                `;
+            } else {
+                const sorted = contributions.sort((a,b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+                contributionsList.innerHTML = sorted.map(contribution => {
+                    const submittedDate = new Date(contribution.submittedAt);
+                    const timeAgo = getTimeAgo(submittedDate);
+                    const itemCounts = contribution.items.reduce((acc, it) => { acc[it.name] = (acc[it.name]||0) + (parseInt(it.qty)||1); return acc; }, {});
+                    const itemsHtml = Object.entries(itemCounts).map(([n,c]) => `<span class="item-tag">${c}x ${n}</span>`).join('');
+                    return `
+                        <div class="contribution-item">
+                            <div class="contribution-header">
+                                <h3 class="contribution-title">${contribution.contributorName}</h3>
+                                <span class="contribution-time">${timeAgo}</span>
+                            </div>
+                            <div class="contribution-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Mobile</span>
+                                    <span class="detail-value">${contribution.mobile}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Pickup Time</span>
+                                    <span class="detail-value">${contribution.pickupTime}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Total Items</span>
+                                    <span class="detail-value">${contribution.items.length}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="detail-value" style="color: var(--fc-success);">Available</span>
+                                </div>
+                            </div>
+                            <div class="contribution-items">
+                                <div class="detail-label" style="margin-bottom: 8px;">Items:</div>
+                                <div class="items-list">${itemsHtml}</div>
+                            </div>
+                            ${contribution.notes ? `<div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(212,163,23,0.1);"><div class="detail-label">Notes:</div><div class="detail-value">${contribution.notes}</div></div>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeContributions() {
+            const modal = document.getElementById('contributions-modal');
+            modal.style.display = 'none';
+        }
+
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffInSeconds = Math.floor((now - date) / 1000);
+            if (diffInSeconds < 60) return 'Just now';
+            if (diffInSeconds < 3600) {
+                const minutes = Math.floor(diffInSeconds / 60);
+                return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+            }
+            if (diffInSeconds < 86400) {
+                const hours = Math.floor(diffInSeconds / 3600);
+                return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+            }
+            const days = Math.floor(diffInSeconds / 86400);
+            return `${days} day${days > 1 ? 's' : ''} ago`;
+        }
+
+        /* Close modal when clicking outside */
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('contributions-modal');
+            if (e.target === modal) closeContributions();
+        });
+
+        /* ---------- Auth status (original) ---------- */
+        function checkAuthStatus() {
+            const currentUser = localStorage.getItem('fc_current_user_v1');
+            const loginLinks = document.querySelectorAll('a[href="./index.html"]');
+            const signupLinks = document.querySelectorAll('a[href="./signup.html"]');
+            const logoutLink = document.getElementById('logout-link');
+
+            if (currentUser) {
+                loginLinks.forEach(link => link.style.display = 'none');
+                signupLinks.forEach(link => link.style.display = 'none');
+                if (logoutLink) logoutLink.style.display = 'inline';
+
+                if (logoutLink) {
+                    logoutLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        localStorage.removeItem('fc_current_user_v1');
+                        window.location.href = './index.html';
+                    });
+                }
+            } else {
+                loginLinks.forEach(link => link.style.display = 'inline');
+                signupLinks.forEach(link => link.style.display = 'inline');
+                if (logoutLink) logoutLink.style.display = 'none';
+            }
+        }
+
+        /* ---------- Bootstrapping on DOM ready ---------- */
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            initializeSampleContributions();
+
+            renderFoodItems();
+            setupQuantityButtons();
+            setupContributionButtons();
+            refreshBasketCounter();
+            updateProgressFromBasket();
+        });
+
+        // Expose for inline buttons (keeps backward compatibility)
+        window.showContributions = showContributions;
+        window.closeContributions = closeContributions;
+    </script>
+</body>
+</html>

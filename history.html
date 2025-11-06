@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LeftOverFoodDistribution — Your History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .history-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap:16px; margin-top:16px; }
+    .history-card { background: rgba(58,42,33,.8); border:1px solid rgba(212,163,23,.25); border-radius:12px; padding:16px; }
+    .history-title { margin:0 0 8px; color: var(--fc-primary); font-size:18px; font-weight:700; }
+    .history-empty { color: var(--fc-muted); font-style: italic; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid rgba(212,163,23,.25); color:var(--fc-text); }
+    .row-slim { display:flex; justify-content:space-between; gap:12px; margin:6px 0; font-size:14px; }
+    .muted-xs { color:var(--fc-muted); font-size:12px; }
+    .stats { display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:16px 0; }
+    .stat { background: rgba(58,42,33,.8); border:1px solid rgba(212,163,23,.25); border-radius:12px; padding:12px; text-align:center; }
+    .stat .n { font-size:22px; font-weight:800; color:var(--fc-primary); }
+  </style>
+</head>
+<body>
+  <main class="app-root">
+    <section class="login-card" role="region" aria-labelledby="hist-title">
+      <div class="brand" aria-hidden="true">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 21c-1.1 0-2-.9-2-2V9.83c0-.53.21-1.04.59-1.41l4.83-4.83a2 2 0 0 1 2.83 0l4.83 4.83c.38.37.59.88.59 1.41V19c0 1.1-.9 2-2 2H7zM12 7a4 4 0 0 0-4 4h2a2 2 0 1 1 2 2 1 1 0 0 0-1 1v2h2v-1.17A3.001 3.001 0 0 0 12 7z"/></svg>
+        </div>
+        <div class="brand-name">LeftOverFoodDistribution</div>
+      </div>
+
+      <header class="row" style="margin-bottom:10px;">
+        <h1 id="hist-title" class="headline" style="margin:0;">Your Activity</h1>
+        <div style="display:flex; gap:10px;">
+          <a class="link" href="./home.html">Home</a>
+          <a class="link" href="./available.html">Available</a>
+          <a class="link" href="./distribution.html">Contribute</a>
+          <a class="link" href="#" id="logout-link">Sign out</a>
+        </div>
+      </header>
+      <p class="muted">See everything you’ve contributed or claimed.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="n" id="stat-contrib">0</div>
+          <div class="muted">Total Contributed</div>
+        </div>
+        <div class="stat">
+          <div class="n" id="stat-claimed">0</div>
+          <div class="muted">Total Claimed</div>
+        </div>
+        <div class="stat">
+          <div class="n" id="stat-pending">0</div>
+          <div class="muted">Pending Requests</div>
+        </div>
+      </div>
+
+      <div class="history-grid">
+        <div class="history-card">
+          <h3 class="history-title">Your Contributions</h3>
+          <div id="list-contrib" class="muted-xs history-empty">No contributions yet.</div>
+        </div>
+
+        <div class="history-card">
+          <h3 class="history-title">Your Claims</h3>
+          <div id="list-claims" class="muted-xs history-empty">No claims yet.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./history.js"></script>
+</body>
+</html>

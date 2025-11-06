@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart — LeftOverFoodDistribution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-root" style="max-width:900px;margin:40px auto;padding:0 16px;">
+    <header style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+      <a href="./home.html" class="btn btn--ghost">← Continue adding</a>
+      <h1 style="margin:0;font-size:22px;">Your Contributions</h1>
+      <a href="./distribution.html" class="btn">Proceed</a>
+    </header>
+
+    <section id="cart-section" class="card" style="padding:16px;">
+      <div id="cart-empty" style="display:none; text-align:center; padding:40px 16px;">
+        <p style="margin:0 0 12px 0;">Your cart is empty.</p>
+        <a href="./home.html" class="btn">Browse items</a>
+      </div>
+
+      <div id="cart-list"></div>
+
+      <div id="cart-footer" style="display:none; margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div id="cart-total" style="font-weight:600;"></div>
+        <div style="display:flex; gap:8px;">
+          <button id="clear-cart" class="btn btn--ghost">Clear</button>
+          <a href="./distribution.html" class="btn">Contribute</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./cart.js" defer></script>
+</body>
+</html>
+
+
